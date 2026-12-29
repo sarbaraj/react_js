@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Input from "./input";
 
 const LoginForm = () => {
   // button , form , input , label
@@ -43,11 +44,24 @@ const LoginForm = () => {
 
   // form -> submit event -> onSubmit
   //* submit event
-  const onSubmit = (e) => {
-    e.preventDefault();
+  const onSubmit = async (e) => {
+    try {
+      e.preventDefault();
     console.log("form submitted", data);
 
     //* send http post request -> api/v1/auth/login -> body
+    const res = await fetch("http://localhost:8080/api/v1/auth/login",{
+      method: "POST",
+      body: JSON.stringify(data),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    console.log(res);
+    } catch (error) {
+    console.log(error);
+    }
   };
 
   return (
@@ -55,29 +69,22 @@ const LoginForm = () => {
       <h1>Login Form</h1>
       <form onSubmit={onSubmit}>
         {/* email input  */}
-        <div>
-          <label>Email</label>
-          <input
-            name="email"
-            id="email"
-            type="email"
-            placeholder="johndoe@gmail.com"
-            // onChange={handleEmailChange}
-            onChange={handleChange}
-          />
-        </div>
+        <Input
+          label={"Email"}
+          id={"email"}
+          name={"email"}
+          type={"email"}
+          placeholder={"john@gmail.com"}
+          handleChange={handleChange}
+        />
         {/* password input */}
-        <div>
-          <label>Password</label>
-          <input
-            id="password"
-            type="password"
-            name="password"
-            placeholder="enter your password"
-            // onChange={handlePasswordChange}
-            onChange={handleChange}
+        <Input label={"Password"}
+          id={"password"}
+          name={"password"}
+          type={"password"}
+          placeholder={"enter password"} 
+          handleChange={handleChange}
           />
-        </div>
 
         {/* submit button */}
         <button type="submit">Login</button>
