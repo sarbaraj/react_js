@@ -9,11 +9,12 @@
 //   );
 // };
 
-const ProductCard =({product: {name, price, category ="Not Found"}, isFeatured}) => {
+const ProductCard =({product: {id, name, price, category ="Not Found"}, isFeatured}) => {
  // console.log(props);
  console.log(isFeatured);
   return (
     <div>
+      <p>id: {id}</p>
       <p>Name: {name}</p>
       <p>Price: {price}</p>
       <p>category: {category}</p>
